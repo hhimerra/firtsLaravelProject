@@ -7,7 +7,7 @@ use App\Http\Controllers\Address\EditController;
 use App\Http\Controllers\Address\UpdateController;
 use App\Http\Controllers\Address\DestroyController;
 use Illuminate\Support\Facades\Route;
-Route::prefix('addresses')->group(function () {
+Route::prefix('addresses')->middleware(['auth', \App\Http\Middleware\logger::class])->group(function () {
     Route::get('/', IndexController::class)->name('addresses.index');
     Route::get('/create', CreateController::class)->name('addresses.create');
     Route::post('/', StoreController::class)->name('addresses.store');

@@ -15,13 +15,13 @@ return Application::configure(basePath: dirname(__DIR__))
                 ->prefix('main')
                 ->group(function () {
                     require base_path('routes/user.php');
-                    require base_path('routes/Address.php');
+                    require base_path('routes/address.php');
                     require base_path('routes/requests.php');
                 });
         }
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->append(\App\Http\Middleware\logger::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

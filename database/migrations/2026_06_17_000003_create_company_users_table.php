@@ -11,7 +11,7 @@ return new class extends Migration {
             $table->id();
             $table->string('login')->unique();
             $table->string('email')->unique();
-            $table->string('password_')->nullable();
+            $table->string('password')->nullable();
             $table->string('role')->default('ROLE_USER');
             $table->rememberToken();
             $table->timestamps();

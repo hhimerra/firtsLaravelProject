@@ -19,8 +19,8 @@ Route::post('/login', LoginStore::class)->name('login.store');
 Route::prefix('main')->group(function () {
 
     // Профиль админа
-    Route::get('/myaccount', AccountIndex::class)->name('index.myaccount');
-    Route::patch('/myaccount', AccountUpdate::class)->name('index.myaccount.update');
+    Route::get('/myaccount', AccountIndex::class)->name('index.myaccount')->middleware(['auth', \App\Http\Middleware\logger::class]);
+    Route::patch('/myaccount', AccountUpdate::class)->name('index.myaccount.update')->middleware(['auth', \App\Http\Middleware\logger::class]);
 
 
     Route::prefix('request/status')->group(function () {
