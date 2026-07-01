@@ -4,6 +4,13 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * @property mixed $time
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CompanyRequest newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CompanyRequest newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CompanyRequest query()
+ * @mixin \Eloquent
+ */
 class CompanyRequest extends Model
 {
     protected $table = 'company_requests';
