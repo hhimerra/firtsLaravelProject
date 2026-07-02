@@ -15,9 +15,9 @@ class CompanyAddress extends Model
     protected $table = 'company_address';
     protected $fillable =
         [
-        'Address',
+        'address',
         ];
     protected $casts = [
-        'Address' => 'string',
+        'address' => 'string',
     ];
 }

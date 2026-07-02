@@ -9,7 +9,7 @@ use App\Http\Controllers\Request\UpdateController;
 use App\Http\Controllers\Request\DestroyController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('requests')->middleware(['auth', \App\Http\Middleware\logger::class])->group(function () {
+Route::prefix('requests')->middleware('auth')->group(function () {
     Route::get('/', IndexController::class)->name('requests.index');
     Route::get('/create', CreateController::class)->name('requests.create');
     Route::post('/', StoreController::class)->name('requests.store');

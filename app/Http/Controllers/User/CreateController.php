@@ -14,6 +14,6 @@ class CreateController extends Controller
      */
     public function __invoke(Request $request): RedirectResponse
     {
-        return redirect()->route('users.index')->with('success', 'пользователь успешно создан');
+        return view('users.create', compact('request'));
     }
 }

@@ -12,8 +12,8 @@ class EditController extends Controller
     /**
      * Handle the incoming request.
      */
-    public function __invoke(CompanyRequest $request): View
+    public function __invoke(CompanyRequest $companyRequest): View
     {
-        return view('request.edit', compact('request'));
+        return view('request.edit', compact('companyRequest'));
     }
 }

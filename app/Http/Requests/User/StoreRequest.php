@@ -24,7 +24,7 @@ class StoreRequest extends FormRequest
     {
         return [
             'login' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
+            'email' => 'required|string|email|max:255|unique:company_users',
             'password' => 'required|string|min:5',
             'role' => 'required|in:ROLE_USER,ROLE_ADMIN',
         ];

@@ -9,7 +9,7 @@ return new class extends Migration{
         Schema::create('company_addresses', function (Blueprint $table){
             $table->id();
             $table->foreignId('company_id')->constrained('company_users');
-            $table->string('Address');
+            $table->string('address');
             $table->timestamps();
         });
         }
