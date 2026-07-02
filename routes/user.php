@@ -13,8 +13,8 @@ Route::prefix('users')->middleware('auth')->group(function () {
     Route::get('/', IndexController::class)->name('users.index');
     Route::get('/create', CreateController::class)->name('users.create');
     Route::post('/', StoreController::class)->name('users.store');
-    Route::get('/{company_user}', ShowController::class)->name('users.show');
-    Route::get('/{company_user}/edit', EditController::class)->name('users.edit');
-    Route::match(['PUT', 'PATCH'], '/{company_user}', UpdateController::class)->name('users.update');
-    Route::delete('/{company_user}', DestroyController::class)->name('users.destroy');
+    Route::get('/{user}', ShowController::class)->name('users.show');
+    Route::get('/{user}/edit', EditController::class)->name('users.edit');
+    Route::match(['PUT', 'PATCH'], '/{user}', UpdateController::class)->name('users.update');
+    Route::delete('/{user}', DestroyController::class)->name('users.destroy');
 });

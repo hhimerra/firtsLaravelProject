@@ -29,7 +29,6 @@ class CompanyRequest extends Model
     ];
     protected $casts = [
         'date' => 'date',
-        'time' => 'time',
         'employee_name' => 'string',
         'work_type' => 'string',
         'is_emergency' => 'boolean',

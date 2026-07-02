@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
-use App\Models\CompanyUser;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class DestroyController extends Controller
@@ -11,9 +11,9 @@ class DestroyController extends Controller
     /**
      * Handle the incoming request.
      */
-    public function __invoke(CompanyUser $companyUser)
+    public function __invoke(User $User)
     {
-        $companyUser->delete();
+        $User->delete();
         return back()->with('success', 'Company user has been deleted');
     }
 }

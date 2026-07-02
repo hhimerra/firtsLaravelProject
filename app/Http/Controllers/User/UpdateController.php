@@ -4,7 +4,7 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\User\UpdateRequest;
-use App\Models\CompanyUser;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
@@ -13,7 +13,7 @@ class UpdateController extends Controller
     /**
      * Handle the incoming request.
      */
-    public function __invoke(UpdateRequest $request, CompanyUser $companyUser)
+    public function __invoke(UpdateRequest $request, User $User)
     {
         $validated = $request->validated();
         if(empty($validated['password'])) {
@@ -22,7 +22,7 @@ class UpdateController extends Controller
             else{
                 $validated['password'] = Hash::make($validated['password']);
             }
-        $companyUser->update($validated);
+        $User->update($validated);
         return redirect()->route('users.index')->with('success', 'user was successfully updated');
     }
 }

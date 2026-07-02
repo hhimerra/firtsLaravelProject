@@ -13,7 +13,7 @@ class StoreController extends Controller
     /**
      * Handle the incoming request.
      */
-    public function __invoke(StoreRequest $request, CompanyAddress $companyAddress): RedirectResponse
+    public function __invoke(StoreRequest $request): RedirectResponse
     {
         $validated = $request->validated();
         CompanyAddress::query()->create($validated);

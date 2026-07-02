@@ -23,7 +23,7 @@ class UpdateRequest extends FormRequest
      */
     public function rules(): array
     {
-        $userId = $this->route('company_user');
+        $userId = $this->route('user');
 
         return [
             'login' => ['sometimes', 'string', 'max:255', Rule::unique('company_users', 'login')->ignore($userId)],

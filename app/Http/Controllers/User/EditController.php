@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
-use App\Models\CompanyUser;
+use App\Models\User;
 
 
 class EditController extends Controller
@@ -11,8 +11,8 @@ class EditController extends Controller
     /**
      * Handle the incoming request.
      */
-    public function __invoke(CompanyUser $companyUser)
+    public function __invoke(User $User)
     {
-        return view('users.edit', compact('companyUser'));
+        return view('users.edit', compact('User'));
     }
 }
