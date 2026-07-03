@@ -25,7 +25,7 @@
 - `name="remember"` checkbox — запомнить меня
 - Ссылка `{{ route('password.request') }}` — забыли пароль
 
-Регистрации нет. Юзеров создаёт только админ.
+Регистрация отключена. `/register` — 404. Юзеров создаёт только админ через `/main/users/create`.
 
 ---
 
@@ -133,8 +133,20 @@
 **Переменные:** `$companyAddress`, `$companies`
 
 **Форма:** POST `{{ route('addresses.update', $companyAddress) }}` + `@method('PUT')`
-- `company_id` — select, предвыбран
+- `company_id` — select, предвыбран. `company_id` теперь nullable — адрес можно оставить без компании
 - `address` — text, предзаполнен
+
+### 5.4. `address.import` — Импорт адресов из Excel
+
+**Форма:** POST `{{ route('addresses.import') }}`, `enctype="multipart/form-data"`
+- `file` — input file, только `.xlsx` / `.xls`
+
+После импорта — редирект на `addresses.index` с flash:
+- `session('success')` — 'Address import successfully.'
+- `session('added')` — количество добавленных адресов
+- `session('skipped')` — количество пропущенных (дубликатов)
+
+Показать результат: «Импортировано: X, Пропущено (дубликаты): Y»
 
 ---
 
@@ -165,7 +177,14 @@
 
 ---
 
-## 7. Профиль (уже есть)
+## 7. Регистрация
+
+**Файл:** `auth.register` (существует, но не используется)
+Регистрация отключена. Роут `/register` недоступен. Файл можно не трогать.
+
+---
+
+## 8. Профиль (уже есть)
 
 **Файл:** `profile.edit`
 - Смена логина/email
@@ -182,5 +201,5 @@
 |-----------|-------|
 | CRITICAL | `dashboard`, `client/index`, `client/create/index` |
 | HIGH | `request/index`, `request/create`, `request/edit` |
-| MEDIUM | `address/index`, `address/create`, `address/edit` |
+| MEDIUM | `address/index`, `address/create`, `address/edit`, `address/import` |
 | LOW | `users/index`, `users/create`, `users/edit` |

@@ -8,7 +8,7 @@ return new class extends Migration{
     public function up() : void{
         Schema::create('company_addresses', function (Blueprint $table){
             $table->id();
-            $table->foreignId('company_id')->constrained('company_users');
+            $table->foreignId('company_id')->nullable()->constrained('company_users');
             $table->string('address');
             $table->timestamps();
         });
