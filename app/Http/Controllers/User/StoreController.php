@@ -12,7 +12,7 @@ class StoreController extends Controller
     /**
      * Handle the incoming request.
      */
-    public function __invoke(storeRequest $request)
+    public function __invoke(StoreRequest $request)
     {
         $validated = $request->validated();
         User::query()->create($validated);

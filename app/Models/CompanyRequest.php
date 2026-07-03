@@ -26,6 +26,7 @@ class CompanyRequest extends Model
         'apartment',
         'project_number',
         'status',
+        'created_by',
     ];
     protected $casts = [
         'date' => 'date',

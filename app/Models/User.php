@@ -25,6 +25,7 @@ class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
+    protected $table = 'company_users';
 
     /**
      * Get the attributes that should be cast.
