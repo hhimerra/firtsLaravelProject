@@ -1,54 +1,54 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Создать пользователя
-        </h2>
+        <div class="flex items-center justify-between">
+            <h2 class="font-semibold text-xl text-gray-100 leading-tight">Новый пользователь</h2>
+            <a href="{{ route('users.index') }}" class="btn-secondary btn-sm">← Назад</a>
+        </div>
     </x-slot>
 
     <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
+        <div class="max-w-2xl mx-auto sm:px-6 lg:px-8">
+            <div class="card p-6">
                 <form method="POST" action="{{ route('users.store') }}">
                     @csrf
 
-                    <div class="mb-4">
-                        <label for="login" class="block text-sm font-medium text-gray-700">Логин</label>
-                        <input type="text" name="login" id="login" value="{{ old('login') }}" class="mt-1 block w-full rounded border-gray-300 shadow-sm">
-                        @if($errors->get('login'))
-                            <p class="text-red-500 text-sm mt-1">{{ $errors->first('login') }}</p>
-                        @endif
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <x-input-label for="login" :value="__('Login')" />
+                            <x-text-input id="login" class="mt-1 block w-full" type="text" name="login" :value="old('login')" required />
+                            <x-input-error :messages="$errors->get('login')" class="mt-2" />
+                        </div>
+
+                        <div>
+                            <x-input-label for="email" :value="__('Email')" />
+                            <x-text-input id="email" class="mt-1 block w-full" type="email" name="email" :value="old('email')" required />
+                            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+                        </div>
+
+                        <div>
+                            <x-input-label for="password" :value="__('Password')" />
+                            <x-text-input id="password" class="mt-1 block w-full" type="password" name="password" required />
+                            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+                        </div>
+
+                        <div>
+                            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
+                            <x-text-input id="password_confirmation" class="mt-1 block w-full" type="password" name="password_confirmation" required />
+                            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+                        </div>
+
+                        <div>
+                            <x-input-label for="role" :value="__('Role')" />
+                            <select id="role" name="role" class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-blue-500 focus:ring-blue-500 rounded-lg shadow-sm">
+                                <option value="ROLE_USER" @selected(old('role') === 'ROLE_USER')>Client</option>
+                                <option value="ROLE_ADMIN" @selected(old('role') === 'ROLE_ADMIN')>Admin</option>
+                            </select>
+                            <x-input-error :messages="$errors->get('role')" class="mt-2" />
+                        </div>
                     </div>
 
-                    <div class="mb-4">
-                        <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
-                        <input type="email" name="email" id="email" value="{{ old('email') }}" class="mt-1 block w-full rounded border-gray-300 shadow-sm">
-                        @if($errors->get('email'))
-                            <p class="text-red-500 text-sm mt-1">{{ $errors->first('email') }}</p>
-                        @endif
-                    </div>
-
-                    <div class="mb-4">
-                        <label for="password" class="block text-sm font-medium text-gray-700">Пароль</label>
-                        <input type="password" name="password" id="password" class="mt-1 block w-full rounded border-gray-300 shadow-sm">
-                        @if($errors->get('password'))
-                            <p class="text-red-500 text-sm mt-1">{{ $errors->first('password') }}</p>
-                        @endif
-                    </div>
-
-                    <div class="mb-4">
-                        <label for="role" class="block text-sm font-medium text-gray-700">Роль</label>
-                        <select name="role" id="role" class="mt-1 block w-full rounded border-gray-300 shadow-sm">
-                            <option value="ROLE_USER" {{ old('role') == 'ROLE_USER' ? 'selected' : '' }}>ROLE_USER</option>
-                            <option value="ROLE_ADMIN" {{ old('role') == 'ROLE_ADMIN' ? 'selected' : '' }}>ROLE_ADMIN</option>
-                        </select>
-                        @if($errors->get('role'))
-                            <p class="text-red-500 text-sm mt-1">{{ $errors->first('role') }}</p>
-                        @endif
-                    </div>
-
-                    <div class="flex items-center gap-4">
-                        <button type="submit" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">Создать</button>
-                        <a href="{{ route('users.index') }}" class="text-sm text-gray-600 hover:underline">Отмена</a>
+                    <div class="flex items-center justify-end mt-6 pt-4 border-t border-gray-700">
+                        <x-primary-button>{{ __('Создать') }}</x-primary-button>
                     </div>
                 </form>
             </div>

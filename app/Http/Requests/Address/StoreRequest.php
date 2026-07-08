@@ -24,6 +24,7 @@ class StoreRequest extends FormRequest
     {
         return [
             'address' => ['required', 'string', 'min:3', 'max:255'],
+            'company_id' => ['required', 'integer', 'exists:company_users,id'],
         ];
     }
 }

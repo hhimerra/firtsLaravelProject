@@ -33,6 +33,7 @@ class UpdateRequest extends FormRequest
             'is_emergency' => ['boolean'],
             'apartment' => ['sometimes', 'string', 'min:3', 'max:255'],
             'project_number' => ['sometimes', 'string', 'min:3', 'max:255'],
+            'status' => ['sometimes', 'string', 'in:new,completed,cancelled'],
         ];
     }
 }

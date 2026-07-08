@@ -1,129 +1,98 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Редактирование заявки #{{ $companyRequest->id }}
-        </h2>
+        <div class="flex items-center justify-between">
+            <h2 class="font-semibold text-xl text-gray-100 leading-tight">Редактировать заявку #{{ $companyRequest->id }}</h2>
+            <a href="{{ route('requests.index') }}" class="btn-secondary btn-sm">← Назад</a>
+        </div>
     </x-slot>
 
     <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
+        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
+            <div class="card p-6">
                 <form method="POST" action="{{ route('requests.update', $companyRequest) }}">
-                    @csrf
-                    @method('PUT')
+                    @csrf @method('PATCH')
 
-                    <div class="mb-4">
-                        <label for="company_id" class="block text-sm font-medium text-gray-700">Компания</label>
-                        <select name="company_id" id="company_id" class="mt-1 block w-full rounded border-gray-300 shadow-sm">
-                            @foreach($companies ?? [] as $id => $login)
-                                <option value="{{ $id }}" {{ old('company_id', $companyRequest->company_id) == $id ? 'selected' : '' }}>{{ $login }}</option>
-                            @endforeach
-                        </select>
-                        @if($errors->get('company_id'))
-                            <p class="text-red-500 text-sm mt-1">{{ $errors->first('company_id') }}</p>
-                        @endif
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <x-input-label for="company_id" :value="__('Компания')" />
+                            <select id="company_id" name="company_id" class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-blue-500 focus:ring-blue-500 rounded-lg shadow-sm">
+                                @foreach($companies ?? [] as $id => $name)
+                                    <option value="{{ $id }}" @selected($companyRequest->company_id == $id)>{{ $name }}</option>
+                                @endforeach
+                            </select>
+                            <x-input-error :messages="$errors->get('company_id')" class="mt-2" />
+                        </div>
+
+                        <div>
+                            <x-input-label for="address_id" :value="__('Адрес')" />
+                            <select id="address_id" name="address_id" class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-blue-500 focus:ring-blue-500 rounded-lg shadow-sm">
+                                @foreach($addresses ?? [] as $id => $address)
+                                    <option value="{{ $id }}" @selected($companyRequest->address_id == $id)>{{ $address }}</option>
+                                @endforeach
+                            </select>
+                            <x-input-error :messages="$errors->get('address_id')" class="mt-2" />
+                        </div>
+
+                        <div>
+                            <x-input-label for="entrance" :value="__('Парадная')" />
+                            <x-text-input id="entrance" class="mt-1 block w-full" type="text" name="entrance" :value="old('entrance', $companyRequest->entrance)" />
+                            <x-input-error :messages="$errors->get('entrance')" class="mt-2" />
+                        </div>
+
+                        <div>
+                            <x-input-label for="apartment" :value="__('Квартира')" />
+                            <x-text-input id="apartment" class="mt-1 block w-full" type="text" name="apartment" :value="old('apartment', $companyRequest->apartment)" />
+                            <x-input-error :messages="$errors->get('apartment')" class="mt-2" />
+                        </div>
+
+                        <div>
+                            <x-input-label for="date" :value="__('Дата')" />
+                            <x-text-input id="date" class="mt-1 block w-full" type="date" name="date" :value="old('date', $companyRequest->date)" required />
+                            <x-input-error :messages="$errors->get('date')" class="mt-2" />
+                        </div>
+
+                        <div>
+                            <x-input-label for="time" :value="__('Время')" />
+                            <x-text-input id="time" class="mt-1 block w-full" type="time" name="time" :value="old('time', $companyRequest->time)" />
+                            <x-input-error :messages="$errors->get('time')" class="mt-2" />
+                        </div>
+
+                        <div>
+                            <x-input-label for="employee_name" :value="__('ФИО')" />
+                            <x-text-input id="employee_name" class="mt-1 block w-full" type="text" name="employee_name" :value="old('employee_name', $companyRequest->employee_name)" />
+                            <x-input-error :messages="$errors->get('employee_name')" class="mt-2" />
+                        </div>
+
+                        <div>
+                            <x-input-label for="work_type" :value="__('Вид работы')" />
+                            <x-text-input id="work_type" class="mt-1 block w-full" type="text" name="work_type" :value="old('work_type', $companyRequest->work_type)" />
+                            <x-input-error :messages="$errors->get('work_type')" class="mt-2" />
+                        </div>
+
+                        <div>
+                            <x-input-label for="project_number" :value="__('№ проекта')" />
+                            <x-text-input id="project_number" class="mt-1 block w-full" type="text" name="project_number" :value="old('project_number', $companyRequest->project_number)" />
+                            <x-input-error :messages="$errors->get('project_number')" class="mt-2" />
+                        </div>
+
+                        <div>
+                            <x-input-label for="status" :value="__('Статус')" />
+                            <select id="status" name="status" class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-blue-500 focus:ring-blue-500 rounded-lg shadow-sm">
+                                <option value="new" @selected($companyRequest->status === 'new')>New</option>
+                                <option value="completed" @selected($companyRequest->status === 'completed')>Completed</option>
+                                <option value="cancelled" @selected($companyRequest->status === 'cancelled')>Cancelled</option>
+                            </select>
+                            <x-input-error :messages="$errors->get('status')" class="mt-2" />
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <input id="is_emergency" type="checkbox" name="is_emergency" value="1" class="rounded border-gray-600 bg-gray-700 text-blue-600 shadow-sm focus:ring-blue-500" @checked($companyRequest->is_emergency) />
+                            <x-input-label for="is_emergency" :value="__('Аварийная')" />
+                        </div>
                     </div>
 
-                    <div class="mb-4">
-                        <label for="address_id" class="block text-sm font-medium text-gray-700">Адрес</label>
-                        <select name="address_id" id="address_id" class="mt-1 block w-full rounded border-gray-300 shadow-sm">
-                            @foreach($addresses ?? [] as $id => $address)
-                                <option value="{{ $id }}" {{ old('address_id', $companyRequest->address_id) == $id ? 'selected' : '' }}>{{ $address }}</option>
-                            @endforeach
-                        </select>
-                        @if($errors->get('address_id'))
-                            <p class="text-red-500 text-sm mt-1">{{ $errors->first('address_id') }}</p>
-                        @endif
-                    </div>
-
-                    <div class="mb-4">
-                        <label for="entrance" class="block text-sm font-medium text-gray-700">Парадная</label>
-                        <input type="number" name="entrance" id="entrance" value="{{ old('entrance', $companyRequest->entrance) }}" class="mt-1 block w-full rounded border-gray-300 shadow-sm">
-                        @if($errors->get('entrance'))
-                            <p class="text-red-500 text-sm mt-1">{{ $errors->first('entrance') }}</p>
-                        @endif
-                    </div>
-
-                    <div class="mb-4">
-                        <label for="date" class="block text-sm font-medium text-gray-700">Дата</label>
-                        <input type="date" name="date" id="date" value="{{ old('date', $companyRequest->date) }}" class="mt-1 block w-full rounded border-gray-300 shadow-sm">
-                        @if($errors->get('date'))
-                            <p class="text-red-500 text-sm mt-1">{{ $errors->first('date') }}</p>
-                        @endif
-                    </div>
-
-                    <div class="mb-4">
-                        <label for="time" class="block text-sm font-medium text-gray-700">Время</label>
-                        <select name="time" id="time" class="mt-1 block w-full rounded border-gray-300 shadow-sm">
-                            @foreach(range(9, 17) as $hour)
-                                <option value="{{ sprintf('%02d:00', $hour) }}" {{ old('time', $companyRequest->time) == sprintf('%02d:00', $hour) ? 'selected' : '' }}>{{ sprintf('%02d:00', $hour) }}</option>
-                            @endforeach
-                        </select>
-                        @if($errors->get('time'))
-                            <p class="text-red-500 text-sm mt-1">{{ $errors->first('time') }}</p>
-                        @endif
-                    </div>
-
-                    <div class="mb-4">
-                        <label for="employee_name" class="block text-sm font-medium text-gray-700">ФИО</label>
-                        <input type="text" name="employee_name" id="employee_name" value="{{ old('employee_name', $companyRequest->employee_name) }}" class="mt-1 block w-full rounded border-gray-300 shadow-sm">
-                        @if($errors->get('employee_name'))
-                            <p class="text-red-500 text-sm mt-1">{{ $errors->first('employee_name') }}</p>
-                        @endif
-                    </div>
-
-                    <div class="mb-4">
-                        <label for="work_type" class="block text-sm font-medium text-gray-700">Вид работы</label>
-                        <select name="work_type" id="work_type" class="mt-1 block w-full rounded border-gray-300 shadow-sm">
-                            <option value="cleaning" {{ old('work_type', $companyRequest->work_type) == 'cleaning' ? 'selected' : '' }}>Cleaning</option>
-                            <option value="repair" {{ old('work_type', $companyRequest->work_type) == 'repair' ? 'selected' : '' }}>Repair</option>
-                            <option value="installation" {{ old('work_type', $companyRequest->work_type) == 'installation' ? 'selected' : '' }}>Installation</option>
-                            <option value="new_construction" {{ old('work_type', $companyRequest->work_type) == 'new_construction' ? 'selected' : '' }}>New Construction</option>
-                            <option value="subscriber_connection" {{ old('work_type', $companyRequest->work_type) == 'subscriber_connection' ? 'selected' : '' }}>Subscriber Connection</option>
-                        </select>
-                        @if($errors->get('work_type'))
-                            <p class="text-red-500 text-sm mt-1">{{ $errors->first('work_type') }}</p>
-                        @endif
-                    </div>
-
-                    <div class="mb-4">
-                        <label class="inline-flex items-center">
-                            <input type="checkbox" name="is_emergency" value="1" {{ old('is_emergency', $companyRequest->is_emergency) ? 'checked' : '' }} class="rounded border-gray-300 text-indigo-600 shadow-sm">
-                            <span class="ml-2 text-sm text-gray-600">Аварийная</span>
-                        </label>
-                    </div>
-
-                    <div class="mb-4">
-                        <label for="project_number" class="block text-sm font-medium text-gray-700">№ проекта</label>
-                        <input type="text" name="project_number" id="project_number" value="{{ old('project_number', $companyRequest->project_number) }}" class="mt-1 block w-full rounded border-gray-300 shadow-sm">
-                        @if($errors->get('project_number'))
-                            <p class="text-red-500 text-sm mt-1">{{ $errors->first('project_number') }}</p>
-                        @endif
-                    </div>
-
-                    <div class="mb-4">
-                        <label for="apartment" class="block text-sm font-medium text-gray-700">Квартира</label>
-                        <input type="text" name="apartment" id="apartment" value="{{ old('apartment', $companyRequest->apartment) }}" class="mt-1 block w-full rounded border-gray-300 shadow-sm">
-                        @if($errors->get('apartment'))
-                            <p class="text-red-500 text-sm mt-1">{{ $errors->first('apartment') }}</p>
-                        @endif
-                    </div>
-
-                    <div class="mb-4">
-                        <label for="status" class="block text-sm font-medium text-gray-700">Статус</label>
-                        <select name="status" id="status" class="mt-1 block w-full rounded border-gray-300 shadow-sm">
-                            <option value="new" {{ old('status', $companyRequest->status) == 'new' ? 'selected' : '' }}>New</option>
-                            <option value="completed" {{ old('status', $companyRequest->status) == 'completed' ? 'selected' : '' }}>Completed</option>
-                            <option value="cancelled" {{ old('status', $companyRequest->status) == 'cancelled' ? 'selected' : '' }}>Cancelled</option>
-                        </select>
-                        @if($errors->get('status'))
-                            <p class="text-red-500 text-sm mt-1">{{ $errors->first('status') }}</p>
-                        @endif
-                    </div>
-
-                    <div class="flex items-center gap-4">
-                        <button type="submit" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">Сохранить</button>
-                        <a href="{{ route('requests.index') }}" class="text-sm text-gray-600 hover:underline">Отмена</a>
+                    <div class="flex items-center justify-end mt-6 pt-4 border-t border-gray-700">
+                        <x-primary-button>{{ __('Сохранить') }}</x-primary-button>
                     </div>
                 </form>
             </div>

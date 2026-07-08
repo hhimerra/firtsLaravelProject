@@ -1,57 +1,63 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Адреса
-        </h2>
+        <div class="flex items-center justify-between">
+            <h2 class="font-semibold text-xl text-gray-100 leading-tight">Адреса</h2>
+            <div class="flex gap-2">
+                <a href="{{ route('addresses.create') }}" class="btn-primary btn-sm">Добавить адрес</a>
+                <a href="{{ route('addresses.viewimport') }}" class="btn-secondary btn-sm">Импорт из Excel</a>
+            </div>
+        </div>
     </x-slot>
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             @if(session('success'))
-                <div class="mb-4 px-4 py-2 bg-green-100 border border-green-400 text-green-700 rounded">
+                <div class="mb-4 px-4 py-3 bg-green-900/50 border border-green-700 text-green-300 rounded-lg text-sm">
                     {{ session('success') }}
                 </div>
             @endif
 
-            <div class="mb-4 flex gap-2">
-                <a href="{{ route('addresses.create') }}" class="inline-block px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
-                    Добавить адрес
-                </a>
-                <a href="{{ route('addresses.viewimport') }}" class="inline-block px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600">
-                    Импорт из Excel
-                </a>
-            </div>
-
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <table class="min-w-full divide-y divide-gray-200">
-                    <thead class="bg-gray-50">
-                        <tr>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">ID</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Адрес</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Компания</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Создан</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Действия</th>
-                        </tr>
-                    </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
-                        @foreach($companyAddresses as $a)
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm">{{ $a->id }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm">{{ $a->address }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm">{{ $a->company_id }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm">{{ $a->created_at }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm">
-                                <a href="{{ route('addresses.edit', $a) }}" class="text-blue-600 hover:underline mr-2">Редактировать</a>
-                                <form method="POST" action="{{ route('addresses.destroy', $a) }}" class="inline" onsubmit="return confirm('Удалить адрес?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="text-red-600 hover:underline">Удалить</button>
-                                </form>
-                            </td>
-                        </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+            <div class="card overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-700">
+                        <thead class="bg-gray-800">
+                            <tr>
+                                <th class="table-header">ID</th>
+                                <th class="table-header">Адрес</th>
+                                <th class="table-header">Компания</th>
+                                <th class="table-header">Создан</th>
+                                <th class="table-header">Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-700">
+                            @forelse($companyAddresses as $a)
+                            <tr class="hover:bg-gray-700/50 transition-colors">
+                                <td class="table-cell">{{ $a->id }}</td>
+                                <td class="table-cell font-medium">{{ $a->address }}</td>
+                                <td class="table-cell">{{ $a->company_id }}</td>
+                                <td class="table-cell text-gray-400">{{ $a->created_at }}</td>
+                                <td class="table-cell-actions">
+                                    <div class="flex items-center gap-2">
+                                        <a href="{{ route('addresses.edit', $a) }}" class="text-blue-400 hover:text-blue-300 transition-colors" title="Редактировать">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                        </a>
+                                        <form method="POST" action="{{ route('addresses.destroy', $a) }}" class="inline" onsubmit="return confirm('Удалить адрес?')">
+                                            @csrf @method('DELETE')
+                                            <button type="submit" class="text-red-400 hover:text-red-300 transition-colors" title="Удалить">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            @empty
+                            <tr>
+                                <td colspan="5" class="table-cell text-center text-gray-500 py-12">Нет адресов</td>
+                            </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
             <div class="mt-4">

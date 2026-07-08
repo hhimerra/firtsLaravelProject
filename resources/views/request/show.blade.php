@@ -1,75 +1,82 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Заявка #{{ $companyRequest->id }}
-        </h2>
+        <div class="flex items-center justify-between">
+            <h2 class="font-semibold text-xl text-gray-100 leading-tight">Заявка #{{ $companyRequest->id }}</h2>
+            <a href="{{ route('requests.index') }}" class="btn-secondary btn-sm">← Назад</a>
+        </div>
     </x-slot>
 
     <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-                <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
+            <div class="card p-6">
+                <dl class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
-                        <dt class="text-sm font-medium text-gray-500">ID</dt>
-                        <dd class="text-sm text-gray-900">{{ $companyRequest->id }}</dd>
+                        <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider">ID</dt>
+                        <dd class="mt-1 text-sm text-gray-100">{{ $companyRequest->id }}</dd>
                     </div>
                     <div>
-                        <dt class="text-sm font-medium text-gray-500">Компания</dt>
-                        <dd class="text-sm text-gray-900">{{ $companyRequest->company_id }}</dd>
+                        <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider">Компания</dt>
+                        <dd class="mt-1 text-sm text-gray-100">{{ $companyRequest->company_id }}</dd>
                     </div>
                     <div>
-                        <dt class="text-sm font-medium text-gray-500">Адрес</dt>
-                        <dd class="text-sm text-gray-900">{{ $companyRequest->address_id }}</dd>
+                        <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider">Адрес</dt>
+                        <dd class="mt-1 text-sm text-gray-100">{{ $companyRequest->address_id }}</dd>
                     </div>
                     <div>
-                        <dt class="text-sm font-medium text-gray-500">Парадная</dt>
-                        <dd class="text-sm text-gray-900">{{ $companyRequest->entrance }}</dd>
+                        <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider">Парадная</dt>
+                        <dd class="mt-1 text-sm text-gray-100">{{ $companyRequest->entrance }}</dd>
                     </div>
                     <div>
-                        <dt class="text-sm font-medium text-gray-500">Дата</dt>
-                        <dd class="text-sm text-gray-900">{{ $companyRequest->date }}</dd>
+                        <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider">Дата</dt>
+                        <dd class="mt-1 text-sm text-gray-100">{{ $companyRequest->date }}</dd>
                     </div>
                     <div>
-                        <dt class="text-sm font-medium text-gray-500">Время</dt>
-                        <dd class="text-sm text-gray-900">{{ $companyRequest->time }}</dd>
+                        <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider">Время</dt>
+                        <dd class="mt-1 text-sm text-gray-100">{{ $companyRequest->time }}</dd>
                     </div>
                     <div>
-                        <dt class="text-sm font-medium text-gray-500">ФИО</dt>
-                        <dd class="text-sm text-gray-900">{{ $companyRequest->employee_name }}</dd>
+                        <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider">ФИО</dt>
+                        <dd class="mt-1 text-sm text-gray-100">{{ $companyRequest->employee_name }}</dd>
                     </div>
                     <div>
-                        <dt class="text-sm font-medium text-gray-500">Вид работы</dt>
-                        <dd class="text-sm text-gray-900">{{ $companyRequest->work_type }}</dd>
+                        <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider">Вид работы</dt>
+                        <dd class="mt-1 text-sm text-gray-100">{{ $companyRequest->work_type }}</dd>
                     </div>
                     <div>
-                        <dt class="text-sm font-medium text-gray-500">Статус</dt>
-                        <dd class="text-sm text-gray-900">{{ $companyRequest->status }}</dd>
+                        <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider">Статус</dt>
+                        <dd class="mt-1">
+                            @php
+                                $badge = match($companyRequest->status) {
+                                    'new' => 'badge-new',
+                                    'completed' => 'badge-completed',
+                                    'cancelled' => 'badge-cancelled',
+                                    default => 'bg-gray-700 text-gray-300',
+                                };
+                            @endphp
+                            <span class="badge {{ $badge }}">{{ $companyRequest->status }}</span>
+                        </dd>
                     </div>
                     <div>
-                        <dt class="text-sm font-medium text-gray-500">Аварийная</dt>
-                        <dd class="text-sm text-gray-900">{{ $companyRequest->is_emergency ? 'Да' : 'Нет' }}</dd>
+                        <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider">Аварийная</dt>
+                        <dd class="mt-1 text-sm text-gray-100">{{ $companyRequest->is_emergency ? 'Да' : 'Нет' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-sm font-medium text-gray-500">№ проекта</dt>
-                        <dd class="text-sm text-gray-900">{{ $companyRequest->project_number }}</dd>
+                        <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider">№ проекта</dt>
+                        <dd class="mt-1 text-sm text-gray-100">{{ $companyRequest->project_number ?: '—' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-sm font-medium text-gray-500">Квартира</dt>
-                        <dd class="text-sm text-gray-900">{{ $companyRequest->apartment }}</dd>
+                        <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider">Квартира</dt>
+                        <dd class="mt-1 text-sm text-gray-100">{{ $companyRequest->apartment ?: '—' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-sm font-medium text-gray-500">Создана</dt>
-                        <dd class="text-sm text-gray-900">{{ $companyRequest->created_at }}</dd>
+                        <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider">Создана</dt>
+                        <dd class="mt-1 text-sm text-gray-100">{{ $companyRequest->created_at }}</dd>
                     </div>
                     <div>
-                        <dt class="text-sm font-medium text-gray-500">Обновлена</dt>
-                        <dd class="text-sm text-gray-900">{{ $companyRequest->updated_at }}</dd>
+                        <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider">Обновлена</dt>
+                        <dd class="mt-1 text-sm text-gray-100">{{ $companyRequest->updated_at }}</dd>
                     </div>
                 </dl>
-
-                <div class="mt-6">
-                    <a href="{{ route('requests.index') }}" class="text-sm text-blue-600 hover:underline">← Назад к списку</a>
-                </div>
             </div>
         </div>
     </div>

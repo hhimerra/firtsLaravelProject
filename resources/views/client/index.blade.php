@@ -1,58 +1,74 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Мои заявки
-        </h2>
+        <div class="flex items-center justify-between">
+            <h2 class="font-semibold text-xl text-gray-100 leading-tight">Мои заявки</h2>
+            <a href="{{ route('client.create') }}" class="btn-primary btn-sm">Новая заявка</a>
+        </div>
     </x-slot>
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             @if(session('success'))
-                <div class="mb-4 px-4 py-2 bg-green-100 dark:bg-green-900 border border-green-400 dark:border-green-600 text-green-700 dark:text-green-400 rounded">
-                    {{ session('success') }}
+                <div x-data="{ open: true }" x-show="open"
+                    class="fixed inset-0 z-50 flex items-center justify-center" style="display: none;">
+                    <div class="fixed inset-0 bg-gray-900/75" @click="open = false"></div>
+                    <div class="relative bg-gray-800 rounded-lg shadow-xl max-w-md w-full mx-4 p-6 text-center">
+                        <div class="mx-auto w-12 h-12 bg-green-900/50 rounded-full flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Заявка принята</h3>
+                        <p class="text-sm text-gray-400 mb-6">{{ session('success') }}</p>
+                        <button @click="open = false" class="btn-primary w-full justify-center">Закрыть</button>
+                    </div>
                 </div>
             @endif
 
-            @if($addresses->isEmpty())
-                <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-6">
-                    <p class="text-gray-500 dark:text-gray-400">Нет доступных адресов</p>
-                </div>
-            @else
-                <div class="mb-4">
-                    <a href="{{ route('client.create') }}" class="inline-block px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 dark:hover:bg-blue-700">
-                        Новая заявка
-                    </a>
-                </div>
-
-                <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
-                    <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-                        <thead class="bg-gray-50 dark:bg-gray-700">
+            <div class="card overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-700">
+                        <thead class="bg-gray-800">
                             <tr>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">ID</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Адрес</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Дата</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Время</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Вид работы</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Статус</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Создана</th>
+                                <th class="table-header">ID</th>
+                                <th class="table-header">Адрес</th>
+                                <th class="table-header">Парадная</th>
+                                <th class="table-header">Дата</th>
+                                <th class="table-header">Время</th>
+                                <th class="table-header">Вид работы</th>
+                                <th class="table-header">Статус</th>
+                                <th class="table-header">Создана</th>
                             </tr>
                         </thead>
-                        <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
-                            @foreach($requests as $r)
-                            <tr>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm">{{ $r->id }}</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm">{{ $r->address_id }}</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm">{{ $r->date }}</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm">{{ $r->time }}</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm">{{ $r->work_type }}</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm">{{ $r->status }}</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm">{{ $r->created_at }}</td>
+                        <tbody class="divide-y divide-gray-700">
+                            @forelse($requests as $r)
+                            <tr class="hover:bg-gray-700/50 transition-colors">
+                                <td class="table-cell">{{ $r->id }}</td>
+                                <td class="table-cell font-medium">{{ $r->address_id }}</td>
+                                <td class="table-cell">{{ $r->entrance }}</td>
+                                <td class="table-cell">{{ $r->date }}</td>
+                                <td class="table-cell">{{ $r->time }}</td>
+                                <td class="table-cell">{{ $r->work_type }}</td>
+                                <td class="table-cell">
+                                    @php
+                                        $badge = match($r->status) {
+                                            'new' => 'badge-new',
+                                            'completed' => 'badge-completed',
+                                            'cancelled' => 'badge-cancelled',
+                                            default => 'bg-gray-700 text-gray-300',
+                                        };
+                                    @endphp
+                                    <span class="badge {{ $badge }}">{{ $r->status }}</span>
+                                </td>
+                                <td class="table-cell text-gray-400">{{ $r->created_at }}</td>
                             </tr>
-                            @endforeach
+                            @empty
+                            <tr>
+                                <td colspan="8" class="table-cell text-center text-gray-500 py-12">У вас пока нет заявок</td>
+                            </tr>
+                            @endforelse
                         </tbody>
                     </table>
                 </div>
-            @endif
+            </div>
         </div>
     </div>
 </x-app-layout>

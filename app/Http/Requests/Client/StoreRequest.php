@@ -29,7 +29,7 @@ class StoreRequest extends FormRequest
             'entrance' => ['required', 'integer', 'min:1'],
             'date' => ['required', 'date', 'date_format:Y-m-d'],
             'time' => ['required', 'date_format:H:i'],
-            'employee_name' => ['required', 'string', 'min:3', 'max:255'],
+            'employee_name' => ['sometimes', 'nullable', 'string', 'max:255'],
             'work_type' => ['required', 'string', 'min:3', 'max:255'],
             'is_emergency' => ['boolean'],
             'apartment' => ['required', 'string', 'min:3', 'max:255'],

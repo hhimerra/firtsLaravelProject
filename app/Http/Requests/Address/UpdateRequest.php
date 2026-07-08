@@ -24,6 +24,7 @@ class UpdateRequest extends FormRequest
     {
         return [
             'address' => ['sometimes', 'string', 'min:3', 'max:255'],
+            'company_id' => ['sometimes', 'integer', 'exists:company_users,id'],
         ];
     }
 }

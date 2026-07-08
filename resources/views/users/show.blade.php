@@ -1,43 +1,48 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Пользователь #{{ $user->id }}
-        </h2>
+        <div class="flex items-center justify-between">
+            <h2 class="font-semibold text-xl text-gray-100 leading-tight">Пользователь {{ $User->login }}</h2>
+            <a href="{{ route('users.index') }}" class="btn-secondary btn-sm">← Назад</a>
+        </div>
     </x-slot>
 
     <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-                <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="max-w-2xl mx-auto sm:px-6 lg:px-8">
+            <div class="card p-6">
+                <dl class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
-                        <dt class="text-sm font-medium text-gray-500">ID</dt>
-                        <dd class="text-sm text-gray-900">{{ $user->id }}</dd>
+                        <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider">ID</dt>
+                        <dd class="mt-1 text-sm text-gray-100">{{ $User->id }}</dd>
                     </div>
                     <div>
-                        <dt class="text-sm font-medium text-gray-500">Логин</dt>
-                        <dd class="text-sm text-gray-900">{{ $user->login }}</dd>
+                        <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider">Логин</dt>
+                        <dd class="mt-1 text-sm text-gray-100 font-medium">{{ $User->login }}</dd>
                     </div>
                     <div>
-                        <dt class="text-sm font-medium text-gray-500">Email</dt>
-                        <dd class="text-sm text-gray-900">{{ $user->email }}</dd>
+                        <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider">Email</dt>
+                        <dd class="mt-1 text-sm text-gray-100">{{ $User->email }}</dd>
                     </div>
                     <div>
-                        <dt class="text-sm font-medium text-gray-500">Роль</dt>
-                        <dd class="text-sm text-gray-900">{{ $user->role }}</dd>
+                        <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider">Роль</dt>
+                        <dd class="mt-1">
+                            <span class="badge {{ $User->role === 'ROLE_ADMIN' ? 'bg-purple-900 text-purple-200' : 'bg-gray-700 text-gray-300' }}">
+                                {{ $User->role === 'ROLE_ADMIN' ? 'Admin' : 'Client' }}
+                            </span>
+                        </dd>
                     </div>
                     <div>
-                        <dt class="text-sm font-medium text-gray-500">Создан</dt>
-                        <dd class="text-sm text-gray-900">{{ $user->created_at }}</dd>
+                        <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider">Компания</dt>
+                        <dd class="mt-1 text-sm text-gray-100">{{ $User->company_id ?? '—' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-sm font-medium text-gray-500">Обновлён</dt>
-                        <dd class="text-sm text-gray-900">{{ $user->updated_at }}</dd>
+                        <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider">Создан</dt>
+                        <dd class="mt-1 text-sm text-gray-400">{{ $User->created_at }}</dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider">Обновлен</dt>
+                        <dd class="mt-1 text-sm text-gray-400">{{ $User->updated_at }}</dd>
                     </div>
                 </dl>
-
-                <div class="mt-6">
-                    <a href="{{ route('users.index') }}" class="text-sm text-blue-600 hover:underline">← Назад к списку</a>
-                </div>
             </div>
         </div>
     </div>

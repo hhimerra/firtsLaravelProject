@@ -1,55 +1,60 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Редактировать пользователя
-        </h2>
+        <div class="flex items-center justify-between">
+            <h2 class="font-semibold text-xl text-gray-100 leading-tight">Редактировать пользователя {{ $User->login }}</h2>
+            <a href="{{ route('users.index') }}" class="btn-secondary btn-sm">← Назад</a>
+        </div>
     </x-slot>
 
     <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-                <form method="POST" action="{{ route('users.update', $user) }}">
-                    @csrf
-                    @method('PUT')
+        <div class="max-w-2xl mx-auto sm:px-6 lg:px-8">
+            @if(session('success'))
+                <div class="mb-4 px-4 py-3 bg-green-900/50 border border-green-700 text-green-300 rounded-lg text-sm">
+                    {{ session('success') }}
+                </div>
+            @endif
 
-                    <div class="mb-4">
-                        <label for="login" class="block text-sm font-medium text-gray-700">Логин</label>
-                        <input type="text" name="login" id="login" value="{{ old('login', $user->login) }}" class="mt-1 block w-full rounded border-gray-300 shadow-sm">
-                        @if($errors->get('login'))
-                            <p class="text-red-500 text-sm mt-1">{{ $errors->first('login') }}</p>
-                        @endif
+            <div class="card p-6">
+                <form method="POST" action="{{ route('users.update', $User) }}">
+                    @csrf @method('PATCH')
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <x-input-label for="login" :value="__('Login')" />
+                            <x-text-input id="login" class="mt-1 block w-full" type="text" name="login" :value="old('login', $User->login)" required />
+                            <x-input-error :messages="$errors->get('login')" class="mt-2" />
+                        </div>
+
+                        <div>
+                            <x-input-label for="email" :value="__('Email')" />
+                            <x-text-input id="email" class="mt-1 block w-full" type="email" name="email" :value="old('email', $User->email)" required />
+                            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+                        </div>
+
+                        <div>
+                            <x-input-label for="password" :value="__('New Password')" />
+                            <x-text-input id="password" class="mt-1 block w-full" type="password" name="password" />
+                            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+                        </div>
+
+                        <div>
+                            <x-input-label for="password_confirmation" :value="__('Confirm New Password')" />
+                            <x-text-input id="password_confirmation" class="mt-1 block w-full" type="password" name="password_confirmation" />
+                            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+                        </div>
+
+                        <div>
+                            <x-input-label for="role" :value="__('Role')" />
+                            <select id="role" name="role" class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-blue-500 focus:ring-blue-500 rounded-lg shadow-sm">
+                                <option value="ROLE_USER" @selected($User->role === 'ROLE_USER')>Client</option>
+                                <option value="ROLE_ADMIN" @selected($User->role === 'ROLE_ADMIN')>Admin</option>
+                            </select>
+                            <x-input-error :messages="$errors->get('role')" class="mt-2" />
+                        </div>
                     </div>
 
-                    <div class="mb-4">
-                        <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
-                        <input type="email" name="email" id="email" value="{{ old('email', $user->email) }}" class="mt-1 block w-full rounded border-gray-300 shadow-sm">
-                        @if($errors->get('email'))
-                            <p class="text-red-500 text-sm mt-1">{{ $errors->first('email') }}</p>
-                        @endif
-                    </div>
-
-                    <div class="mb-4">
-                        <label for="password" class="block text-sm font-medium text-gray-700">Пароль (оставьте пустым, чтобы не менять)</label>
-                        <input type="password" name="password" id="password" class="mt-1 block w-full rounded border-gray-300 shadow-sm">
-                        @if($errors->get('password'))
-                            <p class="text-red-500 text-sm mt-1">{{ $errors->first('password') }}</p>
-                        @endif
-                    </div>
-
-                    <div class="mb-4">
-                        <label for="role" class="block text-sm font-medium text-gray-700">Роль</label>
-                        <select name="role" id="role" class="mt-1 block w-full rounded border-gray-300 shadow-sm">
-                            <option value="ROLE_USER" {{ old('role', $user->role) == 'ROLE_USER' ? 'selected' : '' }}>ROLE_USER</option>
-                            <option value="ROLE_ADMIN" {{ old('role', $user->role) == 'ROLE_ADMIN' ? 'selected' : '' }}>ROLE_ADMIN</option>
-                        </select>
-                        @if($errors->get('role'))
-                            <p class="text-red-500 text-sm mt-1">{{ $errors->first('role') }}</p>
-                        @endif
-                    </div>
-
-                    <div class="flex items-center gap-4">
-                        <button type="submit" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">Сохранить</button>
-                        <a href="{{ route('users.index') }}" class="text-sm text-gray-600 hover:underline">Отмена</a>
+                    <div class="flex items-center justify-end mt-6 pt-4 border-t border-gray-700">
+                        <x-primary-button>{{ __('Сохранить') }}</x-primary-button>
                     </div>
                 </form>
             </div>
