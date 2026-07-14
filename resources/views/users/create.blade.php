@@ -39,7 +39,7 @@
 
                         <div>
                             <x-input-label for="role" :value="__('Role')" />
-                            <select id="role" name="role" class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-blue-500 focus:ring-blue-500 rounded-lg shadow-sm">
+                            <select id="role" name="role" class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-orange-500 focus:ring-orange-500 rounded-lg shadow-sm">
                                 <option value="ROLE_USER" @selected(old('role') === 'ROLE_USER')>Client</option>
                                 <option value="ROLE_ADMIN" @selected(old('role') === 'ROLE_ADMIN')>Admin</option>
                             </select>

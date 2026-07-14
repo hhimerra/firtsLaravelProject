@@ -13,7 +13,7 @@
                     {{ session('success') }}
                 </div>
                 @if(session('added') || session('skipped'))
-                    <div class="mb-4 px-4 py-3 bg-blue-900/50 border border-blue-700 text-blue-300 rounded-lg text-sm">
+                    <div class="mb-4 px-4 py-3 bg-orange-900/50 border border-orange-700 text-orange-300 rounded-lg text-sm">
                         Импортировано: {{ session('added') }}, Пропущено: {{ session('skipped') }}
                     </div>
                 @endif
@@ -40,13 +40,13 @@
                                 file:me-4 file:py-2 file:px-4
                                 file:rounded-lg file:border-0
                                 file:text-sm file:font-semibold
-                                file:bg-blue-900 file:text-blue-200
-                                hover:file:bg-blue-800
-                                focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                file:bg-orange-900 file:text-orange-200
+                                hover:file:bg-orange-800
+                                focus:outline-none focus:ring-2 focus:ring-orange-500">
                     </div>
 
                     <div class="mb-4 p-3 bg-gray-700/50 rounded-lg text-sm text-gray-400">
-                        <p>Файл должен содержать столбец <code class="text-blue-400">Адрес</code> с адресами.</p>
+                        <p>Файл должен содержать столбец <code class="text-orange-400">Адрес</code> с адресами.</p>
                         <p class="mt-1">Заголовок ожидается в 1-й строке.</p>
                     </div>
 

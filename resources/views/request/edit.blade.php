@@ -15,7 +15,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div>
                             <x-input-label for="company_id" :value="__('Компания')" />
-                            <select id="company_id" name="company_id" class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-blue-500 focus:ring-blue-500 rounded-lg shadow-sm">
+                            <select id="company_id" name="company_id" class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-orange-500 focus:ring-orange-500 rounded-lg shadow-sm">
                                 @foreach($companies ?? [] as $id => $name)
                                     <option value="{{ $id }}" @selected($companyRequest->company_id == $id)>{{ $name }}</option>
                                 @endforeach
@@ -25,7 +25,7 @@
 
                         <div>
                             <x-input-label for="address_id" :value="__('Адрес')" />
-                            <select id="address_id" name="address_id" class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-blue-500 focus:ring-blue-500 rounded-lg shadow-sm">
+                            <select id="address_id" name="address_id" class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-orange-500 focus:ring-orange-500 rounded-lg shadow-sm">
                                 @foreach($addresses ?? [] as $id => $address)
                                     <option value="{{ $id }}" @selected($companyRequest->address_id == $id)>{{ $address }}</option>
                                 @endforeach
@@ -77,7 +77,7 @@
 
                         <div>
                             <x-input-label for="status" :value="__('Статус')" />
-                            <select id="status" name="status" class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-blue-500 focus:ring-blue-500 rounded-lg shadow-sm">
+                            <select id="status" name="status" class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-orange-500 focus:ring-orange-500 rounded-lg shadow-sm">
                                 <option value="new" @selected($companyRequest->status === 'new')>New</option>
                                 <option value="completed" @selected($companyRequest->status === 'completed')>Completed</option>
                                 <option value="cancelled" @selected($companyRequest->status === 'cancelled')>Cancelled</option>
@@ -86,13 +86,13 @@
                         </div>
 
                         <div class="flex items-center gap-2">
-                            <input id="is_emergency" type="checkbox" name="is_emergency" value="1" class="rounded border-gray-600 bg-gray-700 text-blue-600 shadow-sm focus:ring-blue-500" @checked($companyRequest->is_emergency) />
+                            <input id="is_emergency" type="checkbox" name="is_emergency" value="1" class="rounded border-gray-600 bg-gray-700 text-orange-600 shadow-sm focus:ring-orange-500" @checked($companyRequest->is_emergency) />
                             <x-input-label for="is_emergency" :value="__('Аварийная')" />
                         </div>
 
                         <div class="sm:col-span-2">
                             <x-input-label for="comment" :value="__('Комментарий')" />
-                            <textarea id="comment" name="comment" rows="3" class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-blue-500 focus:ring-blue-500 rounded-lg shadow-sm">{{ old('comment', $companyRequest->comment) }}</textarea>
+                            <textarea id="comment" name="comment" rows="3" class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-orange-500 focus:ring-orange-500 rounded-lg shadow-sm">{{ old('comment', $companyRequest->comment) }}</textarea>
                             <x-input-error :messages="$errors->get('comment')" class="mt-2" />
                         </div>
                     </div>

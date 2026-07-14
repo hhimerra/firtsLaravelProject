@@ -1,0 +1,14 @@
+node_modules
+.git
+.env
+.env.example
+.env.production
+*.md
+.idea
+.vscode
+tests
+docker-compose.yml
+nginx.conf
+Dockerfile
+.dockerignore
+example_import.xlsx

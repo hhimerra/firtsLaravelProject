@@ -22,7 +22,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div>
                             <x-input-label for="address_id" :value="__('Адрес')" />
-                            <select name="address_id" id="address_id" required class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-blue-500 focus:ring-blue-500 rounded-lg shadow-sm">
+                            <select name="address_id" id="address_id" required class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-orange-500 focus:ring-orange-500 rounded-lg shadow-sm">
                                 <option value="">—</option>
                                 @foreach($addresses as $address)
                                     <option value="{{ $address->id }}" @selected(old('address_id') == $address->id)>{{ $address->address }}</option>
@@ -46,14 +46,14 @@
 
                         <div>
                             <x-input-label for="date" :value="__('Дата')" />
-                            <input id="date" class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-blue-500 focus:ring-blue-500 rounded-lg shadow-sm" type="date" name="date" value="{{ old('date') }}" min="{{ $minDate }}" required>
+                            <input id="date" class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-orange-500 focus:ring-orange-500 rounded-lg shadow-sm" type="date" name="date" value="{{ old('date') }}" min="{{ $minDate }}" required>
                             <p class="text-xs text-gray-500 mt-1">Ближайшая доступная дата: {{ $minDate }}</p>
                             <x-input-error :messages="$errors->get('date')" class="mt-2" />
                         </div>
 
                         <div>
                             <x-input-label for="time" :value="__('Время')" />
-                            <select name="time" id="time" required class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-blue-500 focus:ring-blue-500 rounded-lg shadow-sm">
+                            <select name="time" id="time" required class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-orange-500 focus:ring-orange-500 rounded-lg shadow-sm">
                                 @foreach(range(9, 17) as $hour)
                                     <option value="{{ sprintf('%02d:00', $hour) }}" @selected(old('time') == sprintf('%02d:00', $hour))>{{ sprintf('%02d:00', $hour) }}</option>
                                 @endforeach
@@ -63,7 +63,7 @@
 
                         <div>
                             <x-input-label for="work_type" :value="__('Вид работы')" />
-                            <select name="work_type" id="work_type" required class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-blue-500 focus:ring-blue-500 rounded-lg shadow-sm">
+                            <select name="work_type" id="work_type" required class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-orange-500 focus:ring-orange-500 rounded-lg shadow-sm">
                                 <option value="" @selected(old('work_type') == '')>—</option>
                                 <option value="cleaning" @selected(old('work_type') == 'cleaning')>Уборка</option>
                                 <option value="repair" @selected(old('work_type') == 'repair')>Ремонт</option>
@@ -81,13 +81,13 @@
                         </div>
 
                         <div class="flex items-center gap-2">
-                            <input id="is_emergency" type="checkbox" name="is_emergency" value="1" @checked(old('is_emergency')) class="rounded border-gray-600 bg-gray-700 text-blue-600 shadow-sm focus:ring-blue-500" />
+                            <input id="is_emergency" type="checkbox" name="is_emergency" value="1" @checked(old('is_emergency')) class="rounded border-gray-600 bg-gray-700 text-orange-600 shadow-sm focus:ring-orange-500" />
                             <x-input-label for="is_emergency" :value="__('Аварийная заявка')" />
                         </div>
 
                         <div class="sm:col-span-2">
                             <x-input-label for="comment" :value="__('Комментарий')" />
-                            <textarea id="comment" name="comment" rows="3" class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-blue-500 focus:ring-blue-500 rounded-lg shadow-sm">{{ old('comment') }}</textarea>
+                            <textarea id="comment" name="comment" rows="3" class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-orange-500 focus:ring-orange-500 rounded-lg shadow-sm">{{ old('comment') }}</textarea>
                             <x-input-error :messages="$errors->get('comment')" class="mt-2" />
                         </div>
                     </div>

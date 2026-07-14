@@ -17,12 +17,12 @@
                 <nav class="flex items-center gap-4">
                     @auth
                         <a href="{{ auth()->user()->role === 'ROLE_ADMIN' ? route('requests.index') : route('client.index') }}"
-                            class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm font-medium transition">
+                            class="px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 text-sm font-medium transition">
                             В панель
                         </a>
                     @else
                         <a href="{{ route('login') }}"
-                            class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm font-medium transition">
+                            class="px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 text-sm font-medium transition">
                             Войти
                         </a>
                     @endauth
@@ -34,7 +34,7 @@
             @auth
                 <div class="text-center">
                     <a href="{{ auth()->user()->role === 'ROLE_ADMIN' ? route('requests.index') : route('client.index') }}"
-                        class="inline-block px-8 py-4 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-lg font-medium transition">
+                        class="inline-block px-8 py-4 bg-orange-600 text-white rounded-lg hover:bg-orange-700 text-lg font-medium transition">
                         В панель
                     </a>
                 </div>
@@ -42,7 +42,7 @@
                 <div class="text-center">
                     <h1 class="text-7xl font-bold text-white mb-8 tracking-widest">ELZVS</h1>
                     <a href="{{ route('login') }}"
-                        class="inline-block px-8 py-4 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-lg font-medium transition shadow-lg shadow-blue-600/25">
+                        class="inline-block px-8 py-4 bg-orange-600 text-white rounded-lg hover:bg-orange-700 text-lg font-medium transition shadow-lg shadow-orange-600/25">
                         Войти
                     </a>
                 </div>
