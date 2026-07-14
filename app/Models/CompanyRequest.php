@@ -25,6 +25,7 @@ class CompanyRequest extends Model
         'is_emergency',
         'apartment',
         'project_number',
+        'comment',
         'status',
         'created_by',
     ];
@@ -35,6 +36,7 @@ class CompanyRequest extends Model
         'is_emergency' => 'boolean',
         'apartment' => 'string',
         'project_number' => 'string',
+        'comment' => 'string',
         'status' => 'string',
     ];
 }

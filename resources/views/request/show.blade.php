@@ -69,6 +69,10 @@
                         <dd class="mt-1 text-sm text-gray-100">{{ $companyRequest->apartment ?: '—' }}</dd>
                     </div>
                     <div>
+                        <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider">Комментарий</dt>
+                        <dd class="mt-1 text-sm text-gray-100">{{ $companyRequest->comment ?: '—' }}</dd>
+                    </div>
+                    <div>
                         <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider">Создана</dt>
                         <dd class="mt-1 text-sm text-gray-100">{{ $companyRequest->created_at }}</dd>
                     </div>

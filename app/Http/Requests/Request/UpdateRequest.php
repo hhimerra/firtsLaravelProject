@@ -31,8 +31,9 @@ class UpdateRequest extends FormRequest
             'employee_name' => ['sometimes', 'string', 'min:3', 'max:255'],
             'work_type' => ['sometimes', 'string', 'min:3', 'max:255'],
             'is_emergency' => ['boolean'],
-            'apartment' => ['sometimes', 'string', 'min:3', 'max:255'],
+            'apartment' => ['sometimes', 'string', 'max:255'],
             'project_number' => ['sometimes', 'string', 'min:3', 'max:255'],
+            'comment' => ['nullable', 'string'],
             'status' => ['sometimes', 'string', 'in:new,completed,cancelled'],
         ];
     }

@@ -31,8 +31,9 @@ class StoreRequest extends FormRequest
             'employee_name' => ['required', 'string', 'min:3', 'max:255'],
             'work_type' => ['required', 'string', 'min:3', 'max:255'],
             'is_emergency' => ['boolean'],
-            'apartment' => ['required', 'string', 'min:3', 'max:255'],
+            'apartment' => ['required', 'string', 'max:255'],
             'project_number' => ['required', 'string', 'min:3', 'max:255'],
+            'comment' => ['nullable', 'string'],
         ];
     }
 }

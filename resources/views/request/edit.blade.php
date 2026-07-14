@@ -89,6 +89,12 @@
                             <input id="is_emergency" type="checkbox" name="is_emergency" value="1" class="rounded border-gray-600 bg-gray-700 text-blue-600 shadow-sm focus:ring-blue-500" @checked($companyRequest->is_emergency) />
                             <x-input-label for="is_emergency" :value="__('Аварийная')" />
                         </div>
+
+                        <div class="sm:col-span-2">
+                            <x-input-label for="comment" :value="__('Комментарий')" />
+                            <textarea id="comment" name="comment" rows="3" class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-blue-500 focus:ring-blue-500 rounded-lg shadow-sm">{{ old('comment', $companyRequest->comment) }}</textarea>
+                            <x-input-error :messages="$errors->get('comment')" class="mt-2" />
+                        </div>
                     </div>
 
                     <div class="flex items-center justify-end mt-6 pt-4 border-t border-gray-700">

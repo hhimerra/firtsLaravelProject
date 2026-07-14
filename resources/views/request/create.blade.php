@@ -49,10 +49,9 @@
                             <x-input-error :messages="$errors->get('entrance')" class="mt-2" />
                         </div>
 
-                        <div id="apartment-field" style="display: none;">
+                        <div>
                             <x-input-label for="apartment" :value="__('Квартира')" />
                             <x-text-input id="apartment" class="mt-1 block w-full" type="text" name="apartment" :value="old('apartment')" />
-                            <p class="text-xs text-gray-500 mt-1">Обязательно для подключения абонента</p>
                             <x-input-error :messages="$errors->get('apartment')" class="mt-2" />
                         </div>
 
@@ -82,16 +81,17 @@
                         <div>
                             <x-input-label for="work_type" :value="__('Вид работы')" />
                             <select id="work_type" name="work_type" required class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-blue-500 focus:ring-blue-500 rounded-lg shadow-sm">
-                                <option value="cleaning" @selected(old('work_type') == 'cleaning')>Cleaning</option>
-                                <option value="repair" @selected(old('work_type') == 'repair')>Repair</option>
-                                <option value="installation" @selected(old('work_type') == 'installation')>Installation</option>
-                                <option value="new_construction" @selected(old('work_type') == 'new_construction')>New Construction</option>
-                                <option value="subscriber_connection" @selected(old('work_type') == 'subscriber_connection')>Subscriber Connection</option>
+                                <option value="" @selected(old('work_type') == '')>—</option>
+                                <option value="cleaning" @selected(old('work_type') == 'cleaning')>Уборка</option>
+                                <option value="repair" @selected(old('work_type') == 'repair')>Ремонт</option>
+                                <option value="installation" @selected(old('work_type') == 'installation')>Монтаж</option>
+                                <option value="new_construction" @selected(old('work_type') == 'new_construction')>Новое строительство</option>
+                                <option value="subscriber_connection" @selected(old('work_type') == 'subscriber_connection')>Подключение абонента</option>
                             </select>
                             <x-input-error :messages="$errors->get('work_type')" class="mt-2" />
                         </div>
 
-                        <div id="project-field" style="display: none;">
+                        <div>
                             <x-input-label for="project_number" :value="__('№ согласованного проекта')" />
                             <x-text-input id="project_number" class="mt-1 block w-full" type="text" name="project_number" :value="old('project_number')" />
                             <x-input-error :messages="$errors->get('project_number')" class="mt-2" />
@@ -100,6 +100,12 @@
                         <div class="flex items-center gap-2">
                             <input id="is_emergency" type="checkbox" name="is_emergency" value="1" @checked(old('is_emergency')) class="rounded border-gray-600 bg-gray-700 text-blue-600 shadow-sm focus:ring-blue-500" />
                             <x-input-label for="is_emergency" :value="__('Аварийная заявка')" />
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <x-input-label for="comment" :value="__('Комментарий')" />
+                            <textarea id="comment" name="comment" rows="3" class="mt-1 block w-full border-gray-600 bg-gray-700 text-gray-100 focus:border-blue-500 focus:ring-blue-500 rounded-lg shadow-sm">{{ old('comment') }}</textarea>
+                            <x-input-error :messages="$errors->get('comment')" class="mt-2" />
                         </div>
                     </div>
 
@@ -128,27 +134,14 @@
 
     <script>
     document.addEventListener('DOMContentLoaded', function() {
-        const workType = document.getElementById('work_type');
-        const projectField = document.getElementById('project-field');
-        const apartmentField = document.getElementById('apartment-field');
-        const apartmentInput = document.getElementById('apartment');
-        const projectInput = document.getElementById('project_number');
         const form = document.getElementById('request-form');
-
-        function toggleFields() {
-            const val = workType.value;
-            projectField.style.display = val === 'new_construction' ? '' : 'none';
-            apartmentField.style.display = val === 'subscriber_connection' ? '' : 'none';
-        }
-
-        toggleFields();
-        workType.addEventListener('change', toggleFields);
-
         form.addEventListener('submit', function() {
-            if (workType.value !== 'subscriber_connection' && !apartmentInput.value.trim()) {
+            const apartmentInput = document.getElementById('apartment');
+            const projectInput = document.getElementById('project_number');
+            if (!apartmentInput.value.trim()) {
                 apartmentInput.value = 'N/A';
             }
-            if (workType.value !== 'new_construction' && !projectInput.value.trim()) {
+            if (!projectInput.value.trim()) {
                 projectInput.value = 'N/A';
             }
         });

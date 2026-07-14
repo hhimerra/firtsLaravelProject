@@ -36,6 +36,7 @@
                                 <th class="table-header">Время</th>
                                 <th class="table-header">ФИО</th>
                                 <th class="table-header">Вид работы</th>
+                                <th class="table-header">Комментарий</th>
                                 <th class="table-header">Статус</th>
                                 <th class="table-header">Действия</th>
                             </tr>
@@ -51,6 +52,7 @@
                                 <td class="table-cell">{{ $r->time }}</td>
                                 <td class="table-cell">{{ $r->employee_name }}</td>
                                 <td class="table-cell">{{ $r->work_type }}</td>
+                                <td class="table-cell">{{ $r->comment }}</td>
                                 <td class="table-cell">
                                     @php
                                         $badge = match($r->status) {
@@ -94,7 +96,7 @@
                             </tr>
                             @empty
                             <tr>
-                                <td colspan="10" class="table-cell text-center text-gray-500 py-12">Нет заявок</td>
+                                <td colspan="11" class="table-cell text-center text-gray-500 py-12">Нет заявок</td>
                             </tr>
                             @endforelse
                         </tbody>
