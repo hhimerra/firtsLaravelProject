@@ -17,14 +17,18 @@ class AddressesImport implements ToModel, WithHeadingRow
     */
     public function headingRow(): int
     {
-        return 2;
+        return 1;
     }
     public function model(array $row): mixed
     {
-        if(!CompanyAddress::query()->where('address', $row['adres_ozhf'])->exists()) {
+        $address = $row['adres'] ?? $row['адрес'] ?? $row['Адрес'] ?? null;
+        if(!$address || !$address = trim($address)) {
+            return null;
+        }
+        if(!CompanyAddress::query()->where('address', $address)->exists()) {
             $this->addedCount++;
         return new CompanyAddress([
-            'address' => $row['adres_ozhf'],
+            'address' => $address,
         ]);
         }
         else{

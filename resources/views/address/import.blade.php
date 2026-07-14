@@ -46,8 +46,8 @@
                     </div>
 
                     <div class="mb-4 p-3 bg-gray-700/50 rounded-lg text-sm text-gray-400">
-                        <p>Файл должен содержать столбец <code class="text-blue-400">adres_ozhf</code> с адресами.</p>
-                        <p class="mt-1">Заголовок ожидается во 2-й строке.</p>
+                        <p>Файл должен содержать столбец <code class="text-blue-400">Адрес</code> с адресами.</p>
+                        <p class="mt-1">Заголовок ожидается в 1-й строке.</p>
                     </div>
 
                     <div class="flex items-center gap-4 pt-4 border-t border-gray-700">
